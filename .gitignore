@@ -21,3 +21,6 @@ instance/
 .idea/
 *.swp
 .DS_Store
+
+# history of help pages
+help/.HIST/

@@ -8,13 +8,10 @@ Kittenwab was started on 13 Dec 2026.
 
 ## Running kittenwab
 
-Go into `~/sproj/kittenwab/` (or wherever you have saved it), and then either:
+Go into `~/sproj/kittenwab/` (or wherever you have saved it), and then:
 
     $ uv run app.py
 
-Or:
-
-    $ uv run flask run --debug
 
 This runs it using uv and flask.
 
