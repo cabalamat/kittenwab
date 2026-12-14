@@ -14,7 +14,7 @@ app.config.from_object(config)
 
 @app.route("/")
 def index():
-    h = render_template("index.html",
+    h = render_template("front.html",
         title=config.APP_TITLE,
         longName=config.APP_LONG_NAME,
     )

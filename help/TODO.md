@@ -4,11 +4,13 @@
 
 Stuff to do for kittenwab.
 
-(0) set up uv and git
+(0) set up uv and git --DONE
 
-(1) get flask running to build a minimal web server.
+(1) get flask running to build a minimal web server. --DONE
 
 (2) use bootstrap as framework for some web pages
+
+(2.1) get kitten icon working (from [[Font Awesome]])
 
 (3) add help system
 
