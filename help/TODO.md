@@ -12,7 +12,9 @@ Stuff to do for kittenwab.
 
 (2.1) get kitten icon working (from [[Font Awesome]]) --DONE
 
-(3) add help system
+(3) add help system 
+
+Help system is kinda working. Need to add markup for its header, and for index of help pages
 
 
 

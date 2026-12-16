@@ -15,6 +15,8 @@ import inspect
 import functools
 import pprint
 
+debugging = True
+
 #---------------------------------------------------------------------
 # file functions
 
@@ -69,6 +71,36 @@ def getFilenames(dir: str, pattern:str="*") -> List[str]:
             matching.append(fn)
     matching.sort()
     return matching
+
+def isDir(s: str) -> bool:
+    """ is a filelike item a directory? """
+    try:
+        s = os.path.expanduser(s)
+        mode = os.stat(s)[stat.ST_MODE]
+        result = stat.S_ISDIR(mode)
+        return result
+    except:
+        return False
+
+def getFilesDirs(topDir: str) -> Tuple[List[str],List[str]]:
+    """ Return a list of all the subdirectories of a directory.
+    @param dir [string]
+    @return [list] = has two members (files, dirs) each of which
+       are lists of strings. each member is the basename (i.e. the name
+       under (topDir), not the full pathname)
+    """
+    filesAndDirs = os.listdir(topDir)
+    files = []
+    dirs = []
+    for ford in filesAndDirs:
+        fullPath = os.path.join(topDir, ford)
+        if isDir(fullPath):
+            dirs.append(ford)
+        else:
+            files.append(ford)
+    files.sort()
+    dirs.sort()
+    return (files, dirs)
 
 def dirExists(pn: str) -> bool:
     """ Does a directory exist?
@@ -210,7 +242,7 @@ def prvars(varNames =None):
         for vn in vnList:
             if vn.startswith("self."):
                output += _prVarsSelf(cLocals, vn)
-            elif cLocals.has_key(vn):
+            elif vn in cLocals:
                output += " %s=%r" %(vn, cLocals[vn])
                if vn=='self': printAllSelf = True
     if printAllSelf:

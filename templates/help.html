@@ -1,13 +1,39 @@
 {# help.html
    =========
 
-Help pages
-#}
-{% extends "main.html" %}
+Template for help pages
 
-{%block body %}
+#}<!DOCTYPE html>
+<html ><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{APP_TITLE}} Help</title>
+
+    <link href="/static/sb-admin/css/bootstrap.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/fontawesome-free-5.15.4-web/css/all.css">
+    <link rel="stylesheet" href="/static/font-awesome-4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/static/app.css">
+    <link rel="shortcut icon" type="image/x-icon" href="/static/query.png" />
+</head>
+
+<body>
+<div class="help-navbar">
+<a onclick="window.history.back()"><i class="fa fa-arrow-left"></i></a>
+<a onclick="window.history.forward()"><i class="fa fa-arrow-right"></i></a>
+{{APP_TITLE}} Help
+<div style="float:right">
+  <a href="index"><i class="fa fa-list"></i> Index</a>
+  <a href="about"><i class="fa fa-info-circle"></i> About</a>
+  <a href="help"><i class="fa fa-question-circle"></i> Help</a>
+</div>
+</div>
+
+<div class="help-body col-lg-12">
 {{contents|safe}}
-{%endblock body %}
+</div>
 
-
+{%block atend%}
+<!-- just before /body tag -->
+{%endblock atend%}
+</body></html>
 

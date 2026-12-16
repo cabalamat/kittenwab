@@ -118,9 +118,9 @@ def getTitle(pan):
     """ get the title of a help article
     @param pan [str] full pathname to the article
     """
-    src = butil.readFile(pan).decode('utf-8', 'ignore')
+    src = butil.readFile(pan)
     lines = src.split("\n")
-    prvars()
+
     if len(lines)==0: return ""
     return lines[0][1:].strip()
 

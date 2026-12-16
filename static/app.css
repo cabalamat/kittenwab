@@ -1,0 +1,161 @@
+/* app.css = application-specific CSS */
+
+
+/*------------------------------------------------------------------*/
+/* local fonts */
+
+@font-face {
+  font-family: 'Ubuntu Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url(fonts/UbuntuMono-Regular.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Ubuntu Mono';
+  font-style: normal;
+  font-weight: 700;
+  src: url(fonts/UbuntuMono-Bold.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Ubuntu Mono';
+  font-style: italic;
+  font-weight: 400;
+  src: url(fonts/UbuntuMono-Italic.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Ubuntu Mono';
+  font-style: italic;
+  font-weight: 700;
+  src: url(fonts/UbuntuMono-BoldItalic.ttf) format('truetype');
+}
+
+
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  src: url(fonts/Roboto-Regular.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  src: url(fonts/Roboto-Bold.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: italic;
+  font-weight: 400;
+  src: url(fonts/Roboto-Italic.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: italic;
+  font-weight: 700;
+  src: url(fonts/Roboto-BoldItalic.ttf) format('truetype');
+}
+
+/*------------------------------------------------------------------*/
+
+
+tt, pre, code {
+  font-family: 'Ubuntu Mono', monospace;
+  font-size: 100%;
+}
+
+
+body,p,h1,h2,h3,h4,h5,h6,a,li {
+  font-family: 'Roboto', sans-serif;
+}
+
+body, p {
+  font-size: 16px;
+}
+
+
+
+
+
+
+/*------------------------------------------------------------------*/
+/* help system */
+
+.help-navbar, .help-navbar a {
+  color: #fff;
+  background: #225998;
+  padding: 6px 6px 6px 6px;
+  text-decoration: none;
+}
+
+span.fuzzy-navbar {
+  color: #fff;
+  background: #225998;
+  padding: 0px 3px 0px 3px;
+  box-shadow: 0 0 2px 4px #225998;
+  margin: 0 5px 0 5px;
+}
+
+.help-navbar a:hover {
+  background: #026;
+  text-decoration: none;
+  color: #fff;
+}
+
+.help-body h1, .help-body h2, .help-body h3 {
+  font-weight: normal;
+  color: #026;
+}
+
+.help-body h1 {
+  font-size: 28px;
+  padding-bottom: 2px;
+  border-bottom: 2px solid;
+}
+.help-body h2 {font-size: 23px; font-style: italic;}
+.help-body h3 {font-size: 18px;}
+
+.help-body table {
+  color: #000;
+  border: 1px #999 solid;
+  border-collapse: collapse;
+  margin: 1em 1em 1em 0;
+}
+
+.help-body th, .help-body td {
+  border: 1px #999 solid;
+  padding: 2px 6px 2px 6px;
+  font-size: 14px;
+  color: #333;
+}
+
+.help-body code {
+  color: #000;
+  background: #f5f5f5;
+  padding: 1px;
+  border-radius: 0px;
+}
+
+.help-body pre {
+  color: #000;
+  background: #f5f5f5;
+  line-height: 16px;
+  padding: 3 6 3 6;
+  margin-left: 8px;
+  border: 1px solid #888;
+}
+
+.help-body pre code {
+  color: #600;
+  background: #fee;
+}
+
+.help-body .btn {
+  padding: 0px 6px 0px 6px;
+}
+
+.help-body .btn-default {
+  border-color: #333;
+}
+
+
+/*------------------------------------------------------------------*/
