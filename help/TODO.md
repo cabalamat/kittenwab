@@ -8,9 +8,9 @@ Stuff to do for kittenwab.
 
 (1) get flask running to build a minimal web server. --DONE
 
-(2) use bootstrap as framework for some web pages
+(2) use bootstrap as framework for some web pages -- working on
 
-(2.1) get kitten icon working (from [[Font Awesome]])
+(2.1) get kitten icon working (from [[Font Awesome]]) --DONE
 
 (3) add help system
 

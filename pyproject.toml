@@ -1,7 +1,7 @@
 [project]
 name = "kittenwab"
 version = "0.1.0"
-description = "Add your description here"
+description = "Kitten Web Application Base"
 readme = "README.md"
 authors = [
     { name = "Phil Hunt", email = "calihunlax@gmail.com" }
