@@ -189,6 +189,37 @@ def dpx(expr: str):
     prefix = "%s():%d:" % (functionName, fileLine)
     sys.stderr.write(f"{prefix} {expr}={shown}\n")
 
+def prvars(varNames =None):
+    if not debugging: return
+    if isinstance(varNames, str):
+       vnList = varNames.split()
+    caller = inspect.stack()[1]
+    cLocals = caller[0].f_locals # local variables of caller
+    #print cLocals
+    fileLine = caller[2]
+    functionName = caller[3]
+    filename = caller[0].f_code.co_filename
+    output = "%s():%d" % (functionName, fileLine)
+    outputForSelf = " "*len(output)
+    printAllSelf = False
+    if varNames==None:
+        for vn in sorted(cLocals.keys()):
+            output += " %s=%r" %(vn, cLocals[vn])
+        if cLocals.has_key('self'): printAllSelf = True
+    else:
+        for vn in vnList:
+            if vn.startswith("self."):
+               output += _prVarsSelf(cLocals, vn)
+            elif cLocals.has_key(vn):
+               output += " %s=%r" %(vn, cLocals[vn])
+               if vn=='self': printAllSelf = True
+    if printAllSelf:
+        selfOb = cLocals['self']
+        for insVar in sorted(selfOb.__dict__.keys()):
+           val = selfOb.__dict__[insVar]
+           output += "\n" + outputForSelf + " self.%s=%r"%(insVar,val)
+    sys.stderr.write(output + "\n")
+
 _PRINTARGS_DEPTH = 0
 _PRINTARGS_INDENT = "| "
 

@@ -12,6 +12,7 @@ from allpages import app, jinjaEnv
 
 #>>>> imports for various pages
 import front # front page
+import help # help pages
 
 #---------------------------------------------------------------------
 
