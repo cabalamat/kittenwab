@@ -13,7 +13,7 @@ from ulib.butil import dpr, dpx, prvars
 import config
 
 import allpages
-from allpages import app, jinjaEnv
+from allpages import app, jinjaEnv, htmlEscape
 
 #---------------------------------------------------------------------
 

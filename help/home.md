@@ -18,3 +18,4 @@ This runs it using uv and flask.
 ## See also
 
 * [[TODO]] = list of things to do
+* [[about]] page

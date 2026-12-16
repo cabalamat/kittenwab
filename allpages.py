@@ -1,6 +1,8 @@
 # allpages.py = stuff relevant to all pages
 
 import os, os.path
+import html
+
 from flask import Flask, request
 
 from ulib import butil
@@ -34,6 +36,10 @@ for vn in CONFIG_NAMES:
 #---------------------------------------------------------------------
 # utility functions
 
+
+def htmlEscape(s):
+    return html.escape(s)
+htmlEsc = htmlEscape
 
 #---------------------------------------------------------------------
 # debugging
