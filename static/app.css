@@ -73,6 +73,31 @@ body, p {
 }
 
 /*------------------------------------------------------------------*/
+/* override bootstrap */
+
+hr {
+  border: solid 1px #999;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #249;
+}
+
+h2 {
+  font-size: 25px;
+  font-weight: bold;
+  margin: 20px 0 5px 0;
+}
+
+h3 {
+  margin: 13px 0 2px 0;
+}
+
+h4 {
+  color: #000;
+}
+
+/*------------------------------------------------------------------*/
 /* navbar -- the top-navbar goes at the top of a page */
 
 .top-navbar, .top-navbar a {
