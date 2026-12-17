@@ -56,7 +56,7 @@
 }
 
 /*------------------------------------------------------------------*/
-
+/* which elements use wihch fonts */
 
 tt, pre, code {
   font-family: 'Ubuntu Mono', monospace;
@@ -72,7 +72,22 @@ body, p {
   font-size: 16px;
 }
 
+/*------------------------------------------------------------------*/
+/* navbar -- the top-navbar goes at the top of a page */
 
+.top-navbar, .top-navbar a {
+  font-size: 18px;
+  color: #fff;
+  background: #28c;
+  padding: 6px 12px 6px 12px;
+  text-decoration: none;
+}
+
+.top-navbar a:hover {
+  background: #026;
+  text-decoration: none;
+  color: #fff;
+}
 
 
 
