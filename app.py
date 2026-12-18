@@ -11,7 +11,7 @@ import allpages
 from allpages import app, jinjaEnv
 
 #>>>> imports for various pages
-import front # front page
+import pages # various pages
 import help # help pages
 
 #---------------------------------------------------------------------

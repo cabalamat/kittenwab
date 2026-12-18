@@ -22,16 +22,45 @@ import jinja2
 from jinja2 import Template
 
 jinjaEnv = app.jinja_env
-#thisDir = os.path.dirname(os.path.realpath(__file__))
-#templateDir = butil.join(thisDir, "templates")
-#jinjaEnv.loader = jinja2.FileSystemLoader(templateDir)
 
-# add some constants from config:
-CONFIG_NAMES = ['APP_TITLE', 'APP_LONG_NAME', 'APP_LOGO',
-                'APP_NAME', 'DB_NAME',
-                'PORT', 'DEBUG']
-for vn in CONFIG_NAMES:
-    jinjaEnv.globals[vn] = config.__dict__[vn]
+
+#---------------------------------------------------------------------
+# jinja2 globals
+
+jinjaEnv.globals['APP_LOGO'] = config.APP_LOGO
+jinjaEnv.globals['APP_TITLE'] = config.APP_TITLE
+jinjaEnv.globals['APP_LONG_NAME'] = config.APP_LONG_NAME
+jinjaEnv.globals['APP_NAME'] = config.APP_NAME
+jinjaEnv.globals['DB_NAME'] = config.DB_NAME
+jinjaEnv.globals['PORT'] = config.PORT
+
+
+def highlightPageIfCurrent(testUrl, *moreUrls):
+    """ If the current page starts with (testUrl), highlight it
+    by returning the code " class='active'".
+    Otherwise return ""
+    """
+    urls = [testUrl] + list(moreUrls)
+    p = request.path.lstrip("/")
+    for url in urls:
+        if p.startswith(url):
+            return " class='active'"
+    return ""
+jinjaEnv.globals['hpic'] = highlightPageIfCurrent
+
+def highlightPageExact(testUrl, *moreUrls):
+    """ If the current page before the first '/' is (testUrl),
+    highlight it by returning the code " class='active'".
+    Otherwise return ""
+    """
+    urls = [testUrl] + list(moreUrls)
+    p = request.path.lstrip("/")
+    p1 = p.split("/")[0]
+    for url in urls:
+        if p1==url:
+            return " class='active'"
+    return ""
+jinjaEnv.globals['hpex'] = highlightPageExact
 
 #---------------------------------------------------------------------
 # utility functions

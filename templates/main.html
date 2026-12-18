@@ -24,14 +24,31 @@ main.html = the base template
 {%block body_start %}
   {%block topbar %}
   <div class="top-navbar">
-    <b style="font-size:115%">{{APP_LOGO}} {{APP_TITLE}}</b>
+    <b style="font-size:115%">{{APP_LOGO}} {{APP_TITLE}}</b>&nbsp;
     <a href="/help/about"><i class='fa fa-info-circle'></i> About</a>
     <a href="/"><i class='fa fa-home'></i> Front page</a>
     <div style="float:right">
-      <a href="/help/help"><i class="fa fa-question-circle" id="myelement"></i> Help</a>
+      <a href="/help/help"><i class="fa fa-question-circle"></i> Help</a>
     </div>
   </div>
   {%endblock topbar %}
+
+  {%block topmenu %}
+  <div class="top-menu">
+    <span{{hpic('file')}}><a href="/file">
+        <i class="fa fa-file"></i>
+        File</a></span>
+    <span{{hpic('edit')}}><a href="/edit">
+        <i class="fa fa-pencil-square"></i>
+        Edit</a></span>
+    <span{{hpic('user')}}><a href="/view">
+        <i class="fa fa-eye"></i>
+        View</a></span>
+    <span{{hpic('bitestrap')}}><a href="/bitestrapDemo">
+        <i class="fa fa-star"></i>
+        Bitestrap Demo</a></span>
+  </div>
+  {%endblock topmenu %}
 {% endblock body_start %}
 
 {% block contents %}
