@@ -23,6 +23,22 @@ def filePage():
 
 #---------------------------------------------------------------------
 
+@app.route("/edit")
+def edit():
+    tem = jinjaEnv.get_template("edit.html")
+    h = tem.render()
+    return h
+
+#---------------------------------------------------------------------
+
+@app.route("/view")
+def view():
+    tem = jinjaEnv.get_template("view.html")
+    h = tem.render()
+    return h
+
+#---------------------------------------------------------------------
+
 @app.route("/bitestrapDemo")
 def bitestrapDemo():
     tem = jinjaEnv.get_template("bitestrapDemo.html")
