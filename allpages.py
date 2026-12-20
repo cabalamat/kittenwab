@@ -34,6 +34,16 @@ jinjaEnv.globals['APP_NAME'] = config.APP_NAME
 jinjaEnv.globals['DB_NAME'] = config.DB_NAME
 jinjaEnv.globals['PORT'] = config.PORT
 
+def helpPage():
+    """ return the urul for the help page corresponding to the current
+    page. This is used by the help system.
+    """
+    p = request.path[1:]
+    r = p.split('/')[0]
+    if r=="": r = "help"
+    helpUrl = "/help/" + r
+    return helpUrl
+jinjaEnv.globals['helpPage'] = helpPage
 
 def highlightPageIfCurrent(testUrl, *moreUrls):
     """ If the current page starts with (testUrl), highlight it

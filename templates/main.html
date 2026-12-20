@@ -5,6 +5,8 @@ main.html = the base template
 <!DOCTYPE html>
 <html><head>
 <meta charset="utf-8">
+<title>{% block title %}{{APP_TITLE}}{% endblock %}</title>
+<link rel="shortcut icon" type="image/png" href="/static/favicon_100x100.png">
 
 <!-- Bootstrap and Font Awesome core CSS -->
 <!--link rel="stylesheet" href="/static/css/bootstrap.min.css"-->
@@ -28,7 +30,8 @@ main.html = the base template
     <a href="/"><i class='fa fa-home'></i> Front page</a>
     <a href="/help/about"><i class='fa fa-info-circle'></i> About</a>
     <div style="float:right">
-      <a href="/help/help"><i class="fa fa-question-circle"></i> Help</a>
+      <a href="{{helpPage()}}" onclick="window.open(this.href, 'help', 'popup,width=500,height=700'); return false;">
+   <i class="fa fa-question-circle"></i> Help</a>
     </div>
   </div>
   {%endblock topbar %}
