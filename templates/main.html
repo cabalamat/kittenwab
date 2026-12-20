@@ -26,14 +26,13 @@ main.html = the base template
 {%block body_start %}
   {%block topbar %}
   <div class="top-navbar">
-    <b style="font-size:115%">{{APP_LOGO}} {{APP_TITLE}}</b>&nbsp;
-    <a href="/"><i class='fa fa-home'></i> Front page</a>
-    <a href="/help/about"><i class='fa fa-info-circle'></i> About</a>
-    <div style="float:right">
-      <a href="{{helpPage()}}" onclick="window.open(this.href, 'help', 'popup,width=500,height=700'); return false;">
-   <i class="fa fa-question-circle"></i> Help</a>
-    </div>
-  </div>
+    <b class="navbar-title">{{APP_LOGO}} {{APP_TITLE}}</b>
+    <a href="/"><i class="fa fa-home"></i> Front page</a>
+    <a href="/help/about"><i class="fa fa-info-circle"></i> About</a>
+    <a class="nav-right" href="{{helpPage()}}"
+       onclick="window.open(this.href, 'help', 'popup,width=500,height=700'); return false;">
+       <i class="fa fa-question-circle"></i> Help</a>
+</div>
   {%endblock topbar %}
 
   {%block topmenu %}

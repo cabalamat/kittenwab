@@ -121,27 +121,19 @@ hr {
 
 .top-navbar {
   padding: 6px 12px 6px 12px;
+  display: flex;
+  align-items: baseline;   /* all items share one text baseline */
+  gap: 1em;
 }
-
 .top-navbar, .top-navbar a {
   font-size: 18px;
   color: #fff;
   background: #28c;
-  //background: #4a4;
-  //padding: 6px 12px 6px 12px;
   text-decoration: none;
-}
 
-.top-navbar a {
-  padding: 0px 8px;
 }
-
-.top-navbar a:hover {
-  background: #026;
-  text-decoration: none;
-  color: #fff;
-}
-
+.navbar-title { font-size: 130%; }
+.nav-right { margin-left: auto; }   /* pushes Help to the far right */
 
 /*------------------------------------------------------------------*/
 /* top menu */
